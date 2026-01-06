@@ -160,4 +160,169 @@ A: 确保有文件读写权限，或尝试以管理员身份运行。
 
 ---
 
+
 **提示**：使用前请务必备份重要数据！
+
+# **RuleBasedFileRenamer** - Rule-Based File Batch Renaming Tool
+
+**Powered by Python and Excel**
+
+![Python Version](https://img.shields.io/badge/python-3.8+-blue.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
+![Pandas](https://img.shields.io/badge/pandas-✓-blue.svg)
+![Openpyxl](https://img.shields.io/badge/openpyxl-✓-green.svg)
+
+This is a simple Python script for batch renaming student photo files. The script renames photo filenames from student ID format to ID card number format based on the mapping relationship in an Excel spreadsheet.
+
+## ✨ Features
+
+- 📁 **Batch Processing**: Batch rename large numbers of photo files with one click
+- 📊 **Excel Support**: Read student ID - ID card number mapping from Excel files
+- 🔄 **Smart Matching**: Automatically match and rename files
+- 📝 **Detailed Logging**: Provide complete processing logs and error reports
+- 🛡️ **Safe & Reliable**: Includes file existence checks to prevent misoperations
+- ⚡ **Efficient & Fast**: Fast processing speed, suitable for large-scale file operations
+
+## 📋 Prerequisites
+
+### Environment Requirements
+- Python 3.8+
+- pandas library
+- openpyxl library (for reading .xlsx files)
+
+### Install Dependencies
+```bash
+pip install pandas openpyxl
+```
+
+### File Preparation
+1. **Excel File**: Contains two columns of data
+   - First column: Student ID
+   - Second column: ID card number
+   - File format: `.xlsx` or `.xls`
+
+2. **Photo Folder**:
+   - Contains photo files that need to be renamed
+   - Photo filename format: `{student_id}.jpg`
+   - Supports other image formats (requires modifying file extension in script)
+
+## 🚀 Quick Start
+
+### 1. Clone Repository
+```bash
+git clone https://github.com/yourusername/photo-rename-tool.git
+cd photo-rename-tool
+```
+
+### 2. Configure Script Parameters
+Modify the following path variables in the script:
+
+```python
+# Excel file path
+file_path = r'your_excel_file_path.xlsx'
+
+# Photo folder path
+photo_folder = r'your_photo_folder_path'
+```
+
+### 3. Run Script
+```bash
+python rename_photos.py
+```
+
+### 4. View Results
+The script will output processing logs:
+- ✅ Successfully renamed files
+- ⚠️ Files not found
+- 📊 Processing statistics
+
+## 📁 Project Structure
+
+```
+photo-rename-tool/
+├── rename_photos.py          # Main script file
+├── README.md                 # Documentation
+├── LICENSE                   # License file
+├── target/                   # Example files
+│   └── photos               # Photo folder example
+└── test.xlsx                # Test file
+```
+
+## 📊 Excel File Format Requirements
+
+| Student ID | ID Card Number      |
+|------------|---------------------|
+| 20230001   | 110101199001011234 |
+| 20230002   | 110101199002021235 |
+| 20230003   | 110101199003031236 |
+| ...        | ...                 |
+
+## ⚠️ Important Notes
+
+1. **Backup Data**: It is recommended to backup original photo files before running
+2. **File Extension**: Default processes `.jpg` format. To use other formats, please modify the script
+3. **Path Settings**: Ensure all paths are correct and files exist
+4. **Permission Check**: Ensure you have file read/write permissions
+5. **Encoding Issues**: Ensure Excel file encoding is correct
+
+## 🔧 Custom Configuration
+
+### Modify File Extension
+```python
+# Modify file extension
+old_file_name = f"{student_id}.png"  # Change to .png or other formats
+new_file_name = f"{id_number}.png"
+```
+
+### Modify Column Index
+```python
+# If Excel column order is different, adjust column indices
+student_ids = df.iloc[:, 1].tolist()  # Second column as student ID
+id_numbers = df.iloc[:, 2].tolist()   # Third column as ID card number
+```
+
+## 📈 Performance Optimization
+
+- Uses pandas for batch Excel data reading, improving efficiency
+- Low memory usage, suitable for processing large numbers of files
+- Supports incremental processing, can resume after interruption
+
+## 🐛 Frequently Asked Questions
+
+### Q: What if files cannot be found?
+A: Check if photo filenames exactly match student IDs in Excel, including case and format.
+
+### Q: How to handle other photo formats?
+A: Modify the file extension in the script, such as `.png`, `.jpeg`, etc.
+
+### Q: Excel file reading fails?
+A: Ensure openpyxl library is installed and file format is correct.
+
+### Q: Permission denied?
+A: Ensure you have file read/write permissions, or try running as administrator.
+
+## 🤝 Contribution Guidelines
+
+Welcome to submit Issues and Pull Requests to improve this project!
+
+1. Fork this repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+## 👥 Contributors
+
+Thanks to all who have contributed to this project!
+
+## 📞 Support
+
+If you have questions or suggestions, please submit them in [GitHub Issues](https://github.com/yourusername/photo-rename-tool/issues).
+
+---
+
+**Tip**: Always backup important data before use!
